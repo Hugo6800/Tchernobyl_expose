@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCHERNOBYL – Quand la radioactivité bouleverse le vivant</title>
+<!--
+=====================================================================
+ STRUCTURE DU DOSSIER (à respecter pour utiliser tes propres photos)
+=====================================================================
+ Tchernobyl_expose/
+ ├── tchernobyl.html            ← ce fichier
+ └── images/                    ← facultatif (prioritaire sur Internet)
+     ├── 01_pripiat.jpg         → diapo 1  (couverture)
+     ├── 02_centrale.jpg        → diapo 2  (centrale)
+     ├── 04_reacteur4.jpg       → diapo 4  (réacteur détruit)
+     ├── 07_moelle.jpg          → diapo 7  (moelle osseuse)
+     ├── 10_zone.jpg            → diapo 10 (zone d'exclusion)
+     ├── 11_loup.jpg            → diapo 11 (loup)
+     ├── 11_przewalski.jpg      → diapo 11 (chevaux de Przewalski)
+     ├── 11_rainette.png       → diapo 11 (rainette orientale)
+     ├── 12_foret_rousse.jpg    → diapo 12 (forêt rousse)
+     ├── 13_arche.jpg           → diapo 13 (arche de confinement)
+     └── 13_fukushima.jpg       → diapo 13 (Fukushima)
+
+ Ordre de chargement de chaque photo :
+   1) photo glissée-déposée sur l'emplacement (mémorisée dans le navigateur)
+   2) fichier du dossier images/
+   3) vraie photo récupérée automatiquement sur Wikipédia / Wikimedia Commons
+      (connexion Internet nécessaire)
+ Touche S dans le diaporama : affiche cette structure + l'état de chaque photo.
+=====================================================================
+-->
+<style>
+:root{
+  --noir:#101214; --anth:#24282B; --anth2:#2f3438; --blanc:#F3EFE7; --gris:#B9B4AA;
+  --rouge:#D72638; --rouge2:#ff4b5c; --vert:#7CFFB2; --jaune:#FFD166;
+  --titre:"Bahnschrift","Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;
+  --texte:"Segoe UI","Inter","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:var(--blanc);font-family:var(--texte)}
+a{color:inherit}
+
+/* ---------- MODE DOCUMENT (si le script échoue : jamais d'écran noir) ---------- */
+#stage{width:1920px;margin:0 auto}
+.slide{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--noir);
+  margin:0 auto 24px;padding:84px 110px 90px;font-size:32px;line-height:1.35}
+
+/* ---------- MODE DIAPORAMA ---------- */
+html.deck,html.deck body{height:100%;overflow:hidden}
+html.deck #stage{position:fixed;left:50%;top:50%;height:1080px;transform-origin:center center}
+html.deck .slide{position:absolute;inset:0;margin:0;display:none}
+html.deck .slide.active{display:block}
+
+/* ---------- TYPO ---------- */
+.kicker{font-family:var(--titre);font-size:28px;letter-spacing:.32em;text-transform:uppercase;color:var(--rouge2);font-weight:600;margin-bottom:14px}
+h1,h2{font-family:var(--titre);font-weight:700;letter-spacing:.01em;line-height:1.02}
+h2{font-size:84px;margin-bottom:34px}
+h2 em{font-style:normal;color:var(--rouge)}
+.big{font-family:var(--titre);font-weight:700;color:var(--rouge);line-height:1}
+.muted{color:var(--gris)}
+.green{color:var(--vert)}
+.red{color:var(--rouge2)}
+.ref{position:absolute;left:110px;bottom:34px;font-size:20px;color:#8d8880;letter-spacing:.02em}
+.num{position:absolute;right:110px;bottom:34px;font-size:20px;color:#8d8880;font-family:var(--titre);letter-spacing:.2em}
+.card{background:linear-gradient(160deg,var(--anth2),var(--anth));border:1px solid #3a4045;border-radius:18px;padding:30px 34px}
+.card h3{font-family:var(--titre);font-size:38px;margin-bottom:10px}
+.card p{font-size:29px;color:#e2ddd3}
+.tag{display:inline-block;font-size:22px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:30px;margin-bottom:12px}
+.tag.fait{background:rgba(124,255,178,.14);color:var(--vert);border:1px solid rgba(124,255,178,.4)}
+.tag.hyp{background:rgba(255,209,102,.12);color:var(--jaune);border:1px solid rgba(255,209,102,.4)}
+.row{display:flex;gap:40px}
+.col{display:flex;flex-direction:column;gap:26px}
+svg text{font-family:var(--texte)}
+.bar-top{position:absolute;left:0;top:0;height:8px;width:100%;background:linear-gradient(90deg,var(--rouge),transparent 70%)}
+
+/* ---------- PHOTOS ---------- */
+.ph{position:relative;background:#1b1e21 center/cover no-repeat;border-radius:18px;overflow:hidden;border:1px solid #333a3f}
+.ph .ph-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  font-size:24px;color:#8f8a82;padding:20px;background:repeating-linear-gradient(45deg,#1b1e21 0 22px,#202427 22px 44px)}
+.ph.loaded .ph-msg{display:none}
+.ph .credit{position:absolute;right:10px;bottom:8px;font-size:15px;background:rgba(0,0,0,.65);color:#cfc9bf;padding:3px 10px;border-radius:8px;text-decoration:none;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .cap{position:absolute;left:0;right:0;bottom:0;padding:50px 22px 16px;font-size:26px;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.ph.drag{outline:4px dashed var(--vert);outline-offset:-8px}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes zoomslow{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes dash{to{stroke-dashoffset:0}}
+html.deck .slide.active .rv{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+html.deck .slide.active .rv.d1{animation-delay:.15s}
+html.deck .slide.active .rv.d2{animation-delay:.35s}
+html.deck .slide.active .rv.d3{animation-delay:.55s}
+html.deck .slide.active .rv.d4{animation-delay:.75s}
+html.deck .slide.active .rv.d5{animation-delay:.95s}
+html.deck .slide.active .rv.d6{animation-delay:1.15s}
+html.deck .slide.active .fd{animation:fade 1.2s both}
+html.deck .slide.active .zoom{animation:zoomslow 9s ease-out both}
+html.deck .slide.active .draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:dash 2.4s .4s ease forwards}
+.pulse{animation:pulse 1.6s infinite}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 2.2s linear infinite}
+html.export *{animation:none!important;transition:none!important}
+html.export .draw{stroke-dashoffset:0!important}
+
+/* ---------- INTERFACE ---------- */
+#ui{position:fixed;top:14px;right:14px;z-index:50;display:flex;gap:8px;opacity:0;transition:opacity .3s}
+body:hover #ui,#ui.show{opacity:1}
+#ui button{font:600 14px var(--texte);background:rgba(36,40,43,.92);color:#fff;border:1px solid #444;border-radius:8px;padding:8px 12px;cursor:pointer}
+#ui button:hover{background:var(--rouge)}
+#chrono{font:700 15px var(--titre);background:rgba(36,40,43,.92);padding:8px 12px;border-radius:8px;border:1px solid #444;letter-spacing:.1em}
+#chrono.over{background:var(--rouge)}
+#progress{position:fixed;left:0;bottom:0;height:5px;background:var(--rouge);z-index:40;transition:width .4s}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;z-index:45;background:rgba(16,18,20,.96);border-top:3px solid var(--rouge);
+  padding:18px 28px;font-size:19px;line-height:1.5;display:none}
+#notes.show{display:block}
+#notes b{color:var(--rouge2)}
+#modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center}
+#modal.show{display:flex}
+#modal .box{background:#181b1e;border:1px solid #3a4045;border-radius:14px;max-width:900px;width:92vw;max-height:88vh;overflow:auto;padding:26px 30px;font-size:16px;line-height:1.5}
+#modal pre{background:#0d0f10;border-radius:10px;padding:14px 18px;font:14px/1.55 Consolas,monospace;color:#d8d2c7;overflow:auto;margin:10px 0 16px}
+#modal table{width:100%;border-collapse:collapse;font-size:14px}
+#modal td,#modal th{border-bottom:1px solid #30363a;padding:6px 8px;text-align:left}
+#modal h3{font-family:var(--titre);font-size:24px;margin:6px 0}
+#modal .ok{color:var(--vert)} #modal .ko{color:var(--rouge2)} #modal .web{color:var(--jaune)}
+#toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:var(--rouge);color:#fff;padding:10px 18px;border-radius:8px;font-weight:600;z-index:70;display:none}
+html:not(.deck) #ui,html:not(.deck) #progress{display:none}
+.notes-src{display:none}
+
+/* ---------- IMPRESSION / PDF ---------- */
+@page{size:1920px 1080px;margin:0}
+@media print{
+  html,body{background:var(--noir)!important;height:auto!important;overflow:visible!important}
+  #ui,#notes,#progress,#modal,#toast{display:none!important}
+  #stage{position:static!important;transform:none!important;height:auto!important}
+  .slide{display:block!important;position:relative!important;margin:0!important;page-break-after:always;break-after:page}
+  *{animation:none!important}
+  .draw{stroke-dashoffset:0!important}
+  .ph .ph-msg{display:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<div id="ui">
+  <span id="chrono">00:00</span>
+  <button onclick="if (!window.__cfRLUnblockHandlers) return false; App.toggleNotes()" data-cf-modified-dd7451976dcafb849e354fa8-="">Notes (N)</button>
+  <button onclick="if (!window.__cfRLUnblockHandlers) return false; App.toggleModal()" data-cf-modified-dd7451976dcafb849e354fa8-="">Structure &amp; photos (S)</button>
+  <button onclick="if (!window.__cfRLUnblockHandlers) return false; App.fullscreen()" data-cf-modified-dd7451976dcafb849e354fa8-="">Plein écran (F)</button>
+  <button onclick="if (!window.__cfRLUnblockHandlers) return false; App.pdf()" data-cf-modified-dd7451976dcafb849e354fa8-="">Exporter PDF (P)</button>
+  <button onclick="if (!window.__cfRLUnblockHandlers) return false; App.pptx()" data-cf-modified-dd7451976dcafb849e354fa8-="">Exporter PowerPoint (X)</button>
+</div>
+<div id="progress"></div>
+<div id="notes"></div>
+<div id="toast"></div>
+<div id="modal" onclick="if (!window.__cfRLUnblockHandlers) return false; if(event.target===this)App.toggleModal()" data-cf-modified-dd7451976dcafb849e354fa8-=""><div class="box" id="modalBox"></div></div>
+
+<div id="stage">
+
+<!-- =============================== 1. COUVERTURE =============================== -->
+<section class="slide" style="padding:0">
+  <div class="ph zoom" data-img="pripiat" style="position:absolute;inset:0;border-radius:0;border:0">
+    <div class="ph-msg">Photo : Pripiat / centrale (glisse une image ici)</div>
+  </div>
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,18,20,.96) 0%,rgba(16,18,20,.78) 45%,rgba(16,18,20,.15) 100%)"></div>
+  <div style="position:absolute;left:120px;top:250px;max-width:1150px">
+    <div class="kicker rv">SVT spécialité · Exposé</div>
+    <h1 class="rv d1" style="font-size:190px;letter-spacing:.04em">TCHERNOBYL</h1>
+    <div class="rv d2" style="width:260px;height:8px;background:var(--rouge);margin:26px 0 30px"></div>
+    <p class="rv d3" style="font-size:52px;font-weight:300">Quand la radioactivité bouleverse le vivant</p>
+    <p class="rv d4" style="font-size:30px;color:var(--gris);margin-top:44px;max-width:1050px;border-left:4px solid var(--rouge);padding-left:24px">
+      Comment les rayonnements libérés à Tchernobyl ont-ils agi sur l'ADN des êtres vivants, et quelles en sont les conséquences, près de 40 ans plus tard ?</p>
+  </div>
+  <div class="num" style="bottom:34px">26 · 04 · 1986</div>
+  <aside class="notes-src">⏱ 0:00→ 0:20. Accroche : « Le 26 avril 1986, à 1 h 23 du matin, un réacteur explose dans le nord de l'Ukraine. » Lire la problématique. Annoncer le plan : l'accident, l'action des rayonnements sur l'ADN, puis les conséquences sur les humains, la faune et la flore.</aside>
+</section>
+
+<!-- =============================== 2. LE 26 AVRIL 1986 =============================== -->
+<section class="slide">
+  <div class="bar-top"></div>
+  <div class="kicker rv">Introduction · Où ? Quand ?</div>
+  <h2 class="rv d1">Le 26 avril 1986, <em>1 h 23</em></h2>
+  <div class="row" style="gap:50px">
+    <div class="rv d2" style="width:900px">
+      <svg viewBox="0 0 900 690" width="900" height="690">
+        <rect width="900" height="690" rx="18" fill="#171a1c" stroke="#333a3f"/>
+        <!-- frontière Biélorussie -->
+        <path d="M0 118 C150 140 260 96 380 126 S640 104 900 132" stroke="#B9B4AA" stroke-width="3" stroke-dasharray="12 10" fill="none" opacity=".7"/>
+        <text x="30" y="80" fill="#B9B4AA" font-size="26" letter-spacing="4">BIÉLORUSSIE</text>
+        <text x="30" y="178" fill="#B9B4AA" font-size="26" letter-spacing="4">UKRAINE (URSS)</text>
+        <!-- rivière Pripiat + Dniepr + réservoir de Kiev -->
+        <path d="M0 250 C120 230 220 290 330 262 S470 250 520 300" stroke="#3d7ea6" stroke-width="7" fill="none"/>
+        <path d="M640 40 C600 160 560 230 520 300 C500 360 470 420 455 520 C445 590 440 640 430 690" stroke="#3d7ea6" stroke-width="9" fill="none"/>
+        <path d="M520 300 C540 380 520 470 470 540 L440 545 C470 470 480 380 505 300 Z" fill="#3d7ea6" opacity=".55"/>
+        <text x="70" y="226" fill="#7fb6d6" font-size="22" font-style="italic">rivière Pripiat</text>
+        <text x="600" y="120" fill="#7fb6d6" font-size="22" font-style="italic">Dniepr</text>
+        <!-- zones -->
+        <circle cx="300" cy="300" r="85" fill="rgba(215,38,56,.18)" stroke="#D72638" stroke-width="2"/>
+        <circle cx="300" cy="300" r="255" fill="none" stroke="#D72638" stroke-width="3" stroke-dasharray="14 10"/>
+        <text x="380" y="560" fill="#ff4b5c" font-size="24" font-weight="700">zone d'exclusion ≈ 30 km</text>
+        <!-- centrale -->
+        <circle cx="300" cy="300" r="16" fill="#D72638" class="pulse"/>
+        <text x="324" y="336" fill="#fff" font-size="27" font-weight="700">Centrale (réacteur n° 4)</text>
+        <!-- Pripiat -->
+        <circle cx="272" cy="270" r="10" fill="#F3EFE7"/>
+        <text x="110" y="262" fill="#F3EFE7" font-size="27" font-weight="700">Pripiat</text>
+        <text x="110" y="292" fill="#B9B4AA" font-size="20">à≈ 3 km</text>
+        <!-- Tchernobyl ville -->
+        <circle cx="420" cy="410" r="9" fill="#F3EFE7"/>
+        <text x="300" y="448" fill="#F3EFE7" font-size="24">ville de Tchernobyl (≈ 15 km)</text>
+        <!-- Kiev -->
+        <circle cx="440" cy="640" r="13" fill="#FFD166"/>
+        <text x="470" y="648" fill="#FFD166" font-size="30" font-weight="700">Kiev (≈ 100 km)</text>
+        <text x="870" y="670" fill="#8d8880" font-size="18" text-anchor="end">schéma simplifié</text>
+      </svg>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card rv d3"><div class="big" style="font-size:96px">URSS</div><p>Ukraine soviétique, en pleine guerre froide : information contrôlée par l'État.</p></div>
+      <div class="card rv d4"><div class="big" style="font-size:96px">RBMK</div><p>Le réacteur n° 4 : modèle soviétique, modéré au graphite, mis en service en 1983.</p></div>
+      <div class="ph rv d5" data-img="centrale" style="height:250px"><div class="ph-msg">Photo : la centrale</div></div>
+    </div>
+  </div>
+  <div class="ref">Sources : ASNR – Déroulement de l'accident ; Wikipédia – Catastrophe nucléaire de Tchernobyl</div>
+  <div class="num">02</div>
+  <aside class="notes-src">⏱ 0:20 → 1:00. La centrale V.-I.-Lénine se trouve au nord de l'Ukraine, alors république de l'URSS, à 3 km de Pripiat (≈ 49 000 habitants) et à environ 100 km de Kiev. Le réacteur n° 4 est un RBMK, un modèle propre à l'URSS, modéré au graphite. Dans la nuit du 25 au 26 avril 1986, un essai de sécurité tourne à la catastrophe.</aside>
+</section>
+
+<!-- =============================== 3. RÉACTEUR =============================== -->
+<section class="slide">
+  <div class="bar-top"></div>
+  <div class="kicker rv">Rappel · Le réacteur nucléaire</div>
+  <h2 class="rv d1">De l'atome <em>à l'électricité</em></h2>
+  <div class="row" style="gap:30px">
+    <div class="card rv d2" style="width:700px;padding:20px">
+      <svg viewBox="0 0 660 560" width="660" height="560">
+        <text x="20" y="40" fill="#7CFFB2" font-size="28" font-weight="700">1. La fission</text>
+        <!-- neutron entrant -->
+        <line x1="30" y1="280" x2="190" y2="280" stroke="#7CFFB2" stroke-width="3" stroke-dasharray="8 8"/>
+        <circle r="13" fill="#7CFFB2" cy="280"><animate attributeName="cx" values="30;190;190" keyTimes="0;.5;1" dur="3s" repeatCount="indefinite"/></circle>
+        <text x="20" y="250" fill="#7CFFB2" font-size="24">neutron</text>
+        <!-- uranium -->
+        <circle cx="260" cy="280" r="66" fill="#D72638"/>
+        <text x="260" y="292" fill="#fff" font-size="36" font-weight="700" text-anchor="middle">U 235</text>
+        <!-- fragments -->
+        <circle cx="470" cy="140" r="44" fill="#a61c2b"/><text x="470" y="150" fill="#fff" font-size="22" text-anchor="middle">noyau</text>
+        <circle cx="470" cy="420" r="44" fill="#a61c2b"/><text x="470" y="430" fill="#fff" font-size="22" text-anchor="middle">noyau</text>
+        <line x1="320" y1="240" x2="430" y2="168" stroke="#a61c2b" stroke-width="4"/>
+        <line x1="320" y1="320" x2="430" y2="392" stroke="#a61c2b" stroke-width="4"/>
+        <text x="420" y="510" fill="#B9B4AA" font-size="21">2 noyaux plus légers</text>
+        <!-- neutrons sortants -->
+        <g stroke="#7CFFB2" stroke-width="3" stroke-dasharray="8 8"><line x1="330" y1="280" x2="620" y2="230"/><line x1="330" y1="280" x2="620" y2="285"/><line x1="330" y1="280" x2="620" y2="340"/></g>
+        <g fill="#7CFFB2">
+          <circle r="11"><animate attributeName="cx" values="330;330;620" keyTimes="0;.5;1" dur="3s" repeatCount="indefinite"/><animate attributeName="cy" values="280;280;230" keyTimes="0;.5;1" dur="3s" repeatCount="indefinite"/></circle>
+          <circle r="11" cy="282"><animate attributeName="cx" values="330;330;620" keyTimes="0;.5;1" dur="3s" repeatCount="indefinite"/></circle>
+          <circle r="11"><animate attributeName="cx" values="330;330;620" keyTimes="0;.5;1" dur="3s" repeatCount="indefinite"/><animate attributeName="cy" values="280;280;340" keyTimes="0;.5;1" dur="3s" repeatCount="indefinite"/></circle>
+        </g>
+        <text x="530" y="210" fill="#7CFFB2" font-size="22">2 à 3 neutrons</text>
+        <text x="20" y="545" fill="#FFD166" font-size="26" font-weight="700">+ énergie (chaleur) → réaction en chaîne</text>
+      </svg>
+    </div>
+    <div class="card rv d3" style="flex:1;padding:20px">
+      <svg viewBox="0 0 960 560" width="960" height="560">
+        <text x="20" y="40" fill="#7CFFB2" font-size="28" font-weight="700">2. La centrale</text>
+        <!-- coeur -->
+        <rect x="30" y="110" width="230" height="330" rx="14" fill="#2a1416" stroke="#D72638" stroke-width="3"/>
+        <g stroke="#ff8a5c" stroke-width="10" opacity=".9"><line x1="70" y1="200" x2="70" y2="420"/><line x1="125" y1="200" x2="125" y2="420"/><line x1="180" y1="200" x2="180" y2="420"/><line x1="230" y1="200" x2="230" y2="420"/></g>
+        <g fill="#9aa3a9">
+          <rect x="91" width="14" height="230"><animate attributeName="y" values="-20;70;-20" dur="6s" repeatCount="indefinite"/></rect>
+          <rect x="198" width="14" height="230"><animate attributeName="y" values="-20;70;-20" dur="6s" repeatCount="indefinite"/></rect>
+        </g>
+        <text x="145" y="475" fill="#fff" font-size="26" font-weight="700" text-anchor="middle">Cœur</text>
+        <text x="145" y="505" fill="#B9B4AA" font-size="20" text-anchor="middle">fission → chaleur</text>
+        <text x="280" y="92" fill="#cfd6da" font-size="21">barres de contrôle (bore) :</text>
+        <text x="280" y="118" fill="#cfd6da" font-size="21">absorbent les neutrons</text>
+        <!-- vapeur -->
+        <path d="M260 160 H470 V215" stroke="#F3EFE7" stroke-width="12" fill="none" opacity=".85"/>
+        <text x="300" y="195" fill="#F3EFE7" font-size="24">vapeur</text>
+        <!-- turbine -->
+        <circle cx="520" cy="270" r="60" fill="#24282B" stroke="#F3EFE7" stroke-width="3"/>
+        <g class="spin"><path d="M520 215 L532 270 L520 325 L508 270 Z M465 270 L520 258 L575 270 L520 282 Z" fill="#F3EFE7"/></g>
+        <text x="520" y="368" fill="#fff" font-size="24" font-weight="700" text-anchor="middle">Turbine</text>
+        <!-- alternateur -->
+        <line x1="580" y1="270" x2="660" y2="270" stroke="#B9B4AA" stroke-width="8"/>
+        <rect x="660" y="220" width="130" height="100" rx="12" fill="#24282B" stroke="#FFD166" stroke-width="3"/>
+        <text x="725" y="278" fill="#FFD166" font-size="22" font-weight="700" text-anchor="middle">Alternateur</text>
+        <path d="M820 230 L800 275 L830 275 L810 320" stroke="#FFD166" stroke-width="6" fill="none" class="pulse"/>
+        <text x="850" y="282" fill="#FFD166" font-size="24" font-weight="700">Électricité</text>
+        <!-- retour eau -->
+        <path d="M520 330 V440 H260" stroke="#3d7ea6" stroke-width="12" fill="none"/>
+        <rect x="430" y="410" width="180" height="60" rx="10" fill="#1d3442" stroke="#3d7ea6" stroke-width="2"/>
+        <text x="520" y="448" fill="#cfe6f3" font-size="21" text-anchor="middle">condenseur</text>
+        <text x="300" y="430" fill="#7fb6d6" font-size="22">eau</text>
+        <text x="20" y="548" fill="#ff4b5c" font-size="22" font-weight="700">RBMK : l'eau bout directement dans le cœur ; le graphite ralentit les neutrons.</text>
+      </svg>
+    </div>
+  </div>
+  <div class="ref">Animation interactive : dalton-nrs.manchester.ac.uk · Source : ASNR</div>
+  <div class="num">03</div>
+  <aside class="notes-src">⏱ 1:00 → 1:50. La radioactivité, c'est la transformation spontanée d'un noyau instable en un noyau plus stable, avec émission de rayonnements. Dans un réacteur, on provoque la fission : un neutron frappe un noyau d'uranium 235, qui se casse en deux noyaux plus légers en libérant de la chaleur et 2 ou 3 neutrons. Ce sont CES NEUTRONS qui vont casser d'autres noyaux : c'est la réaction en chaîne. Les barres de contrôle en bore absorbent les neutrons pour la contrôler. La chaleur transforme l'eau en vapeur, qui fait tourner une turbine reliée à un alternateur : on produit de l'électricité. (Montrer éventuellement l'animation de Manchester.)</aside>
+</section>
+
+<!-- =============================== 4. POURQUOI L'EXPLOSION =============================== -->
+<section class="slide">
+  <div class="bar-top"></div>
+  <div class="kicker rv">Introduction · Pourquoi ?</div>
+  <h2 class="rv d1">Un réacteur <em>instable</em>, un essai qui dérape</h2>
+  <div class="row" style="gap:40px">
+    <div class="col" style="width:820px">
+      <div class="card rv d2" style="padding:18px 24px">
+        <svg viewBox="0 0 780 400" width="780" height="400">
+          <text x="390" y="34" fill="#ff4b5c" font-size="27" font-weight="700" text-anchor="middle">Le défaut du RBMK : un cercle vicieux</text>
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#D72638"/></marker></defs>
+          <g font-size="23" fill="#fff" text-anchor="middle" font-weight="600">
+            <rect x="285" y="60" width="210" height="64" rx="12" fill="#3a1418" stroke="#D72638"/><text x="390" y="100">Puissance ↑</text>
+            <rect x="545" y="170" width="220" height="64" rx="12" fill="#3a1418" stroke="#D72638"/><text x="655" y="210">Eau → vapeur ↑</text>
+            <rect x="270" y="300" width="240" height="78" rx="12" fill="#3a1418" stroke="#D72638"/><text x="390" y="333">Vapeur : absorbe</text><text x="390" y="362">moins de neutrons</text>
+            <rect x="15" y="170" width="220" height="64" rx="12" fill="#3a1418" stroke="#D72638"/><text x="125" y="210">Réactions ↑</text>
+          </g>
+          <g stroke="#D72638" stroke-width="4" fill="none" marker-end="url(#ar)">
+            <path d="M495 95 Q620 100 650 165"/><path d="M650 238 Q630 320 515 338"/><path d="M265 338 Q140 320 125 240"/><path d="M125 165 Q150 100 280 92"/>
+          </g>
+          <text x="390" y="230" fill="#FFD166" font-size="24" font-weight="700" text-anchor="middle">coefficient de vide</text>
+          <text x="390" y="260" fill="#FFD166" font-size="24" font-weight="700" text-anchor="middle">POSITIF</text>
+        </svg>
+      </div>
+      <div class="ph rv d3" data-img="reacteur4" style="height:280px"><div class="ph-msg">Photo : réacteur n° 4 détruit</div><div class="cap">Le réacteur n° 4 après l'explosion</div></div>
+    </div>
+    <div style="flex:1" class="rv d3">
+      <div style="position:relative;padding-left:44px;border-left:4px solid #3a4045">
+        <div style="margin-bottom:24px"><div class="big" style="font-size:36px">25 avril · journée</div><p style="font-size:27px">Essai prévu ; baisse de puissance <b>reportée</b> à la demande du réseau électrique de Kiev.</p></div>
+        <div style="margin-bottom:24px"><div class="big" style="font-size:36px">26 avril · ≈ 0 h 28</div><p style="font-size:27px">Erreur de pilotage : la puissance <b>s'effondre</b>.</p></div>
+        <div style="margin-bottom:24px"><div class="big" style="font-size:36px">Ensuite</div><p style="font-size:27px">Pour maintenir l'essai, les opérateurs <b>retirent presque toutes les barres</b> ; sécurités désactivées.</p></div>
+        <div style="margin-bottom:24px"><div class="big" style="font-size:36px">1 h 23 min 40 s</div><p style="font-size:27px">Arrêt d'urgence : les barres descendent… leur <b>embout en graphite</b> augmente d'abord la réactivité.</p></div>
+        <div><div class="big pulse" style="font-size:44px">≈ 1 h 23 min 44 s</div><p style="font-size:27px">Explosion de vapeur, dalle de ≈ 1 000 t soulevée, incendie du graphite pendant ≈ 10 jours.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="ref">Sources : ASNR – Déroulement de l'accident ; AIEA, INSAG-7 (1992)</div>
+  <div class="num">04</div>
+  <aside class="notes-src">⏱ 1:50 → 2:30. Le RBMK a un défaut : quand l'eau se transforme en vapeur, elle absorbe moins de neutrons, donc la réaction s'accélère, donc il y a plus de vapeur… C'est le coefficient de vide positif. Le 25 avril, l'essai est reporté car le réseau de Kiev a besoin d'électricité. Dans la nuit, une erreur fait chuter la puissance ; pour faire quand même l'essai, les opérateurs retirent presque toutes les barres de contrôle et désactivent des sécurités. À 1 h 23 min 40 s, ils déclenchent l'arrêt d'urgence, mais l'embout en graphite des barres accélère d'abord la réaction. Quelques secondes plus tard, la vapeur fait exploser le réacteur et soulève la dalle d'environ 1 000 tonnes. Le graphite brûle pendant une dizaine de jours.</aside>
+</section>
+
+<!-- =============================== 5. RAYONNEMENTS =============================== -->
+<section class="slide">
+  <div class="bar-top"></div>
+  <div class="kicker rv">Partie 1 · Les rayonnements</div>
+  <h2 class="rv d1">Alpha, bêta, gamma : <em>qui traverse quoi ?</em></h2>
+  <div class="card rv d2" style="padding:24px 30px">
+    <svg viewBox="0 0 1660 470" width="1660" height="470">
+      <!-- écrans -->
+      <rect x="560" y="20" width="18" height="430" fill="#F3EFE7"/><text x="569" y="465" fill="#F3EFE7" font-size="22" text-anchor="middle">papier / peau</text>
+      <rect x="900" y="20" width="46" height="430" fill="#9aa3a9"/><text x="923" y="465" fill="#cfd6da" font-size="22" text-anchor="middle">aluminium (mm)</text>
+      <rect x="1260" y="20" width="110" height="430" fill="#5b6166"/><text x="1315" y="465" fill="#cfd6da" font-size="22" text-anchor="middle">plomb / béton épais</text>
+      <!-- alpha -->
+      <text x="0" y="95" fill="#D72638" font-size="64" font-weight="700">α</text>
+      <text x="60" y="90" fill="#fff" font-size="24">noyaux d'hélium</text>
+      <line x1="260" y1="80" x2="552" y2="80" stroke="#D72638" stroke-width="10" class="draw"/>
+      <text x="610" y="90" fill="#ff4b5c" font-size="24" font-weight="700">arrêté</text>
+      <!-- beta -->
+      <text x="0" y="245" fill="#FFD166" font-size="64" font-weight="700">β</text>
+      <text x="60" y="240" fill="#fff" font-size="24">électrons</text>
+      <line x1="260" y1="230" x2="892" y2="230" stroke="#FFD166" stroke-width="7" class="draw"/>
+      <text x="965" y="240" fill="#FFD166" font-size="24" font-weight="700">arrêté</text>
+      <!-- gamma -->
+      <text x="0" y="395" fill="#7CFFB2" font-size="64" font-weight="700">γ</text>
+      <text x="60" y="390" fill="#fff" font-size="24">onde électromagnétique</text>
+      <path d="M330 380 q15 -22 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke="#7CFFB2" stroke-width="5" fill="none" class="draw"/>
+      <path d="M1380 380 q10 -12 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#7CFFB2" stroke-width="3" fill="none" opacity=".5"/>
+      <text x="1530" y="390" fill="#7CFFB2" font-size="24" font-weight="700">atténué</text>
+    </svg>
+  </div>
+  <div class="row" style="margin-top:30px">
+    <div class="card rv d3" style="flex:1"><h3>Irradiation</h3><p>Le rayonnement vient d'une <b>source extérieure</b> au corps.</p></div>
+    <div class="card rv d4" style="flex:1"><h3 class="red">Contamination</h3><p>La substance radioactive est <b>dans</b> le corps (respirée, avalée) : même les α deviennent dangereux.</p></div>
+  </div>
+  <div class="ref">Source : ASNR – Les rayonnements ionisants</div>
+  <div class="num">05</div>
+  <aside class="notes-src">⏱ 2:30 → 3:00. Ces rayonnements sont ionisants : ils arrachent des électrons aux molécules. Les alpha sont arrêtés par une feuille de papier ou la peau, mais très dangereux s'ils sont respirés ou avalés. Les bêta, plus pénétrants, sont arrêtés par quelques millimètres d'aluminium et peuvent brûler la peau. Les gamma sont les plus pénétrants : il faut du plomb ou du béton épais pour les atténuer. Bien distinguer irradiation (source à l'extérieur) et contamination (substance radioactive dans le corps).</aside>
+</section>
+
+<!-- =============================== 6. ADN =============================== -->
+<section class="slide">
+  <div class="bar-top"></div>
+  <div class="kicker rv">Partie 1 · Au cœur de la cellule</div>
+  <h2 class="rv d1">Les rayonnements <em>cassent l'ADN</em></h2>
+  <div class="row" style="gap:36px">
+    <div class="card rv d2" style="width:980px;padding:20px">
+      <svg viewBox="0 0 940 640" width="940" height="640">
+        <!-- rayon -->
+        <path d="M20 40 L300 250 L560 440 L900 620" stroke="#7CFFB2" stroke-width="5" stroke-dasharray="14 10" fill="none" class="draw"/>
+        <text x="40" y="100" fill="#7CFFB2" font-size="26" font-weight="700">rayonnement ionisant</text>
+        <!-- brin 1 -->
+        <g stroke-width="10" fill="none" stroke-linecap="round">
+          <path d="M40 330 C120 250 200 250 280 330 S440 410 520 330 S680 250 760 330 S880 400 920 360" stroke="#3d9bd6"/>
+          <path d="M40 330 C120 410 200 410 280 330 S440 250 520 330 S680 410 760 330 S880 260 920 300" stroke="#e7a54a"/>
+        </g>
+        <g stroke="#cfd6da" stroke-width="5">
+          <line x1="90" y1="290" x2="90" y2="370"/><line x1="150" y1="268" x2="150" y2="392"/><line x1="210" y1="270" x2="210" y2="390"/>
+          <line x1="350" y1="292" x2="350" y2="368"/><line x1="410" y1="272" x2="410" y2="388"/><line x1="460" y1="285" x2="460" y2="375"/>
+          <line x1="610" y1="288" x2="610" y2="372"/><line x1="660" y1="270" x2="660" y2="390"/><line x1="710" y1="282" x2="710" y2="378"/><line x1="850" y1="300" x2="850" y2="380"/>
+        </g>
+        <!-- cassure simple brin -->
+        <rect x="292" y="235" width="26" height="40" fill="#24282B"/>
+        <circle cx="305" cy="255" r="32" fill="none" stroke="#FFD166" stroke-width="4" class="pulse"/>
+        <text x="230" y="200" fill="#FFD166" font-size="26" font-weight="700">cassure simple brin</text>
+        <!-- cassure double brin -->
+        <rect x="540" y="300" width="30" height="80" fill="#24282B"/>
+        <circle cx="555" cy="335" r="56" fill="none" stroke="#D72638" stroke-width="5" class="pulse"/>
+        <text x="600" y="470" fill="#ff4b5c" font-size="26" font-weight="700">cassure double brin</text>
+        <text x="40" y="560" fill="#B9B4AA" font-size="23">Action directe sur l'ADN, ou indirecte :</text>
+        <text x="40" y="592" fill="#B9B4AA" font-size="23">le rayonnement ionise l'eau → radicaux libres → ADN abîmé.</text>
+      </svg>
+    </div>
+    <div class="col" style="flex:1;gap:20px">
+      <div class="card rv d3" style="border-color:#FFD166"><h3 style="color:#FFD166">Simple brin</h3><p>L'autre brin sert de modèle : réparation le plus souvent <b>correcte</b>.</p></div>
+      <div class="card rv d4" style="border-color:#D72638"><h3 class="red">Double brin</h3><p>Plus de modèle : réparation <b>difficile</b>, risque d'erreur.</p></div>
+      <div class="card rv d5" style="padding:24px 30px">
+        <p style="font-size:28px">✅ bien réparé → cellule normale</p>
+        <p style="font-size:28px;margin-top:8px">⚠️ mal réparé → <b class="red">mutation</b> → cancer possible</p>
+        <p style="font-size:28px;margin-top:8px">☠️ trop abîmé → mort de la cellule</p>
+      </div>
+    </div>
+  </div>
+  <div class="ref">Sources : ASNR ; Morton et al., Science, 2021</div>
+  <div class="num">06</div>
+  <aside class="notes-src">⏱ 3:00 → 3:45. En traversant une cellule, un rayonnement peut casser l'ADN directement, ou indirectement en ionisant l'eau de la cellule, ce qui forme des radicaux libres. Si un seul brin est coupé, l'autre sert de modèle et la réparation est le plus souvent correcte. Si les deux brins sont coupés, c'est une cassure double brin : la réparation est difficile et peut introduire des erreurs. Trois issues possibles : la cellule est bien réparée, elle meurt, ou elle survit avec une mutation qui peut, à long terme, mener à un cancer.</aside>
+</section>
+
+<!-- =============================== 7. SYNDROME D'IRRADIATION AIGUË =============================== -->
+<section class="slide">
+  <div class="bar-top"></div>
+  <div class="kicker rv">Partie 1 · Effets immédiats</div>
+  <h2 class="rv d1">Le syndrome <em>d'irradiation aiguë</em></h2>
+  <div class="row" style="gap:44px">
+    <div class="col" style="width:520px">
+      <div class="card rv d2" style="text-align:center"><div class="big count" data-to="134" style="font-size:170px">134</div><p>personnes atteintes (pompiers, personnel de la centrale)</p></div>
+      <div class="card rv d3" style="text-align:center"><div class="big count" data-to="28" style="font-size:170px">28</div><p>décès dans les 3 mois</p></div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card rv d3" style="padding:26px 30px">
+        <svg viewBox="0 0 1050 360" width="1050" height="360">
+          <rect x="10" y="120" width="250" height="120" rx="60" fill="#5a1d24" stroke="#D72638" stroke-width="3"/>
+          <text x="135" y="172" fill="#fff" font-size="27" font-weight="700" text-anchor="middle">Moelle</text>
+          <text x="135" y="204" fill="#fff" font-size="27" font-weight="700" text-anchor="middle">osseuse détruite</text>
+          <g stroke="#D72638" stroke-width="4" fill="none"><path d="M260 160 L400 60"/><path d="M260 180 L400 180"/><path d="M260 200 L400 300"/></g>
+          <g font-size="26">
+            <circle cx="430" cy="60" r="20" fill="#e9e4da"/><text x="465" y="54" fill="#fff" font-weight="700">Globules blancs ↓</text><text x="465" y="86" fill="#B9B4AA">défenses effondrées → infections</text>
+            <circle cx="430" cy="180" r="14" fill="#c9a9ff"/><text x="465" y="174" fill="#fff" font-weight="700">Plaquettes ↓</text><text x="465" y="206" fill="#B9B4AA">le sang coagule mal → hémorragies</text>
+            <circle cx="430" cy="300" r="20" fill="#D72638"/><text x="465" y="294" fill="#fff" font-weight="700">Globules rouges ↓</text><text x="465" y="326" fill="#B9B4AA">anémie</text>
+          </g>
+        </svg>
+      </div>
+      <div class="row" style="gap:26px">
+        <div class="ph rv d4" data-img="moelle" style="height:250px;width:440px"><div class="ph-msg">Photo : moelle osseuse</div><div class="cap">Moelle osseuse (microscope)</div></div>
+        <div class="card rv d5" style="flex:1"><p>Cibles prioritaires : les cellules qui se <b>divisent le plus vite</b> (moelle osseuse, intestin, peau).</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="ref">Sources : UNSCEAR 2008 ; OMS ; ASNR – Conséquences sur la santé</div>
+  <div class="num">07</div>
+  <aside class="notes-src">⏱ 3:45 → 4:15. Les rayonnements touchent d'abord les cellules qui se divisent vite : moelle osseuse, intestin, peau. Chez les pompiers et le personnel très irradiés, la moelle osseuse a cessé de fabriquer les cellules du sang : moins de globules blancs, donc un système immunitaire effondré ; moins de plaquettes, donc le sang coagule mal et des hémorragies apparaissent. 134 personnes ont développé ce syndrome d'irradiation aiguë, et 28 en sont mortes dans les trois mois.</aside>
+</section>
+
+<!-- =============================== 8. ÉTUDE YEAGER =============================== -->
+<section class="slide">
+  <div class="bar-top"></div>
+  <div class="kicker rv">Partie 1 · Et les enfants ?</div>
+  <h2 class="rv d1">Mutations transmises : <em>une découverte rassurante</em></h2>
+  <div class="row" style="gap:44px">
+    <div class="col" style="width:640px">
+      <div class="card rv d2"><span class="tag fait">Étude</span><h3>Yeager, Chanock et al. · Science, 2021</h3><p>Génomes séquencés de <b class="red">130 enfants</b> et de leurs parents (liquidateurs ou évacués). Naissances entre 1987 et 2002, au moins 46 semaines après l'accident.</p></div>
+      <div class="card rv d3"><h3 class="green">Mutation<i>de novo</i></h3><p>Mutation présente chez l'enfant mais absente chez ses deux parents. Chacun en porte naturellement <b>≈ 50 à 100</b>.</p></div>
+    </div>
+    <div class="card rv d3" style="flex:1;padding:26px 34px">
+      <svg viewBox="0 0 960 600" width="960" height="600">
+        <text x="480" y="40" fill="#fff" font-size="28" font-weight="700" text-anchor="middle">Nombre de mutations de novo par enfant</text>
+        <line x1="120" y1="500" x2="900" y2="500" stroke="#5b6166" stroke-width="3"/>
+        <!-- barre 1 -->
+        <rect x="210" y="200" width="200" height="300" fill="#7CFFB2" opacity=".85"/>
+        <text x="310" y="545" fill="#fff" font-size="25" text-anchor="middle">parents peu exposés</text>
+        <!-- barre 2 -->
+        <rect x="590" y="200" width="200" height="300" fill="#7CFFB2" opacity=".85"/>
+        <text x="690" y="545" fill="#fff" font-size="25" text-anchor="middle">parents plus exposés</text>
+        <text x="480" y="160" fill="#7CFFB2" font-size="44" font-weight="700" text-anchor="middle">=</text>
+        <text x="480" y="115" fill="#7CFFB2" font-size="27" font-weight="700" text-anchor="middle">pas de hausse liée à la dose</text>
+        <text x="480" y="590" fill="#8d8880" font-size="20" text-anchor="middle">schéma illustratif (pas les valeurs exactes de l'étude)</text>
+      </svg>
+    </div>
+  </div>
+  <div class="row" style="margin-top:26px">
+    <div class="card rv d4" style="flex:1"><p>➡️ Le facteur qui fait le plus varier ces mutations : <b>l'âge du père</b>.</p></div>
+    <div class="card rv d5" style="flex:1;border-color:#FFD166"><p>⚠️ Ce n'est <b>pas</b> la preuve d'une absence totale de risque, mais aucun effet détectable dans cette étude.</p></div>
+  </div>
+  <div class="ref">Source : Yeager et al., « Lack of transgenerational effects of ionizing radiation exposure from the Chernobyl accident », Science, 2021 ; NIH</div>
+  <div class="num">08</div>
+  <aside class="notes-src">⏱ 4:15 → 4:55. Les radiations peuvent-elles abîmer l'ADN des spermatozoïdes ou des ovules, et donc être transmises aux enfants ? En 2021, l'équipe de Meredith Yeager et Stephen Chanock a séquencé le génome de 130 enfants nés entre 1987 et 2002 et celui de leurs parents. Ils ont compté les mutations de novo : celles que l'enfant a mais que ses parents n'ont pas. Chacun de nous en a naturellement entre 50 et 100. Résultat : les enfants de parents plus exposés n'en ont pas davantage. Le principal facteur est l'âge du père. C'est rassurant, notamment pour les populations de Fukushima, mais ça ne prouve pas l'absence totale de risque.</aside>
+</section>
+
+<!-- =============================== 9. THYROÏDE =============================== -->
+<section class="slide">
+  <div class="bar-top"></div>
+  <div class="kicker rv">Partie 1 · Le cancer de la thyroïde</div>
+  <h2 class="rv d1">L'iode 131 : <em>du nuage à la thyroïde</em></h2>
+  <div class="card rv d2" style="padding:18px 26px">
+    <svg viewBox="0 0 1660 230" width="1660" height="230">
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#D72638"/></marker></defs>
+      <g text-anchor="middle" font-size="27" fill="#fff" font-weight="700">
+        <ellipse cx="140" cy="95" rx="110" ry="60" fill="#3a4045"/><circle cx="105" cy="80" r="40" fill="#4a5156"/><circle cx="170" cy="78" r="46" fill="#4a5156"/>
+        <text x="140" y="105">☢ nuage</text><text x="140" y="200" font-weight="400" fill="#B9B4AA" font-size="23">retombées d'iode 131</text>
+        <rect x="390" y="60" width="220" height="80" rx="16" fill="#1f3a26"/><text x="500" y="110">🌿 herbe</text><text x="500" y="200" font-weight="400" fill="#B9B4AA" font-size="23">dépôt sur les pâturages</text>
+        <rect x="750" y="60" width="220" height="80" rx="16" fill="#2e3236"/><text x="860" y="110">🐄 lait</text><text x="860" y="200" font-weight="400" fill="#B9B4AA" font-size="23">lait et légumes contaminés</text>
+        <rect x="1110" y="60" width="240" height="80" rx="16" fill="#5a1d24"/><text x="1230" y="110">🦋 thyroïde</text><text x="1230" y="200" font-weight="400" fill="#B9B4AA" font-size="23">l'iode s'y accumule</text>
+        <text x="1530" y="100" fill="#ff4b5c">ADN</text><text x="1530" y="135" fill="#ff4b5c">abîmé</text>
+      </g>
+      <g stroke="#D72638" stroke-width="4" marker-end="url(#ar2)"><line x1="260" y1="100" x2="380" y2="100"/><line x1="615" y1="100" x2="740" y2="100"/><line x1="975" y1="100" x2="1100" y2="100"/><line x1="1355" y1="100" x2="1470" y2="100"/></g>
+    </svg>
+  </div>
+  <div class="row" style="margin-top:26px;gap:36px">
+    <div class="card rv d3" style="width:430px;padding:14px;text-align:center">
+      <svg viewBox="0 0 400 330" width="400" height="330">
+        <rect x="175" y="10" width="50" height="310" rx="20" fill="#3a4045"/>
+        <g fill="#5a5f63"><rect x="175" y="40" width="50" height="10"/><rect x="175" y="80" width="50" height="10"/><rect x="175" y="250" width="50" height="10"/><rect x="175" y="290" width="50" height="10"/></g>
+        <path d="M200 175 C170 120 90 90 70 150 C55 210 120 250 175 210 C185 202 195 195 200 190 C205 195 215 202 225 210 C280 250 345 210 330 150 C310 90 230 120 200 175 Z" fill="#D72638" opacity=".9"/>
+        <circle cx="120" cy="170" r="16" fill="#FFD166" class="pulse"/>
+        <text x="200" y="320" fill="#fff" font-size="22" text-anchor="middle">thyroïde (cou, devant la trachée)</text>
+      </svg>
+    </div>
+    <div class="col" style="flex:1;gap:20px">
+      <div class="card rv d4"><span class="tag fait">Étude</span><h3>Morton et al. · Science, 2021</h3><p>Tumeurs des personnes exposées <b>plus jeunes</b> et à <b>plus forte dose</b> : davantage d'anomalies issues de <b class="red">cassures double brin</b>, présentes dans toutes les cellules → dommage survenu <b>tôt</b>.</p></div>
+      <div class="row" style="gap:20px">
+        <div class="card rv d5" style="flex:1"><div class="big" style="font-size:64px">&gt; 6 000</div><p style="font-size:25px">cancers chez les exposés enfants ou ados (UNSCEAR, 2008)</p></div>
+        <div class="card rv d6" style="flex:1"><div class="big green" style="font-size:64px">8 jours</div><p style="font-size:25px">demi-vie de l'iode 131 ; cancer très bien soigné (survie &gt; 90 %)</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="ref">Sources : Morton et al., « Radiation-related genomic profile of papillary thyroid carcinoma after the Chernobyl accident », Science, 2021 ; UNSCEAR 2008</div>
+  <div class="num">09</div>
+  <aside class="notes-src">⏱ 4:55 → 5:35. L'iode 131 rejeté par le nuage s'est déposé sur les pâturages ; les vaches l'ont ingéré, il est passé dans le lait. Or la thyroïde capte l'iode : l'iode radioactif s'y est accumulé, surtout chez les enfants. C'est une contamination interne. Plus de 6 000 cancers de la thyroïde ont été recensés chez des personnes exposées enfants ou adolescents. Heureusement, ce cancer se soigne très bien. En 2021, l'équipe de Lindsay Morton a analysé l'ADN de ces tumeurs : plus la dose était forte et l'âge jeune, plus on trouvait d'anomalies dues à des cassures double brin, présentes dans toutes les cellules de la tumeur. Le dommage est donc survenu tôt, au début de la tumeur.</aside>
+</section>
+
+<!-- =============================== 10. POPULATIONS =============================== -->
+<section class="slide">
+  <div class="bar-top"></div>
+  <div class="kicker rv">Partie 2 · Les populations</div>
+  <h2 class="rv d1">Un nuage<em>sur toute l'Europe</em></h2>
+  <div class="row" style="gap:36px">
+    <div class="card rv d2" style="width:960px;padding:16px">
+      <svg viewBox="0 0 920 640" width="920" height="640">
+        <g stroke="#2a2f33" stroke-width="1">
+          <line x1="0" y1="100" x2="920" y2="100"/><line x1="0" y1="250" x2="920" y2="250"/><line x1="0" y1="400" x2="920" y2="400"/><line x1="0" y1="550" x2="920" y2="550"/>
+          <line x1="150" y1="0" x2="150" y2="640"/><line x1="350" y1="0" x2="350" y2="640"/><line x1="550" y1="0" x2="550" y2="640"/><line x1="750" y1="0" x2="750" y2="640"/>
+        </g>
+        <!-- panaches -->
+        <path d="M642 337 C600 300 520 220 455 190 C420 175 430 140 470 150 C540 170 610 260 660 320 Z" fill="#D72638" opacity=".35"/>
+        <path d="M642 337 C560 350 450 360 360 330 C300 315 230 360 200 380 C190 400 240 410 300 390 C420 380 560 380 642 350 Z" fill="#D72638" opacity=".25"/>
+        <path d="M642 337 C580 380 470 440 380 500 C360 520 380 535 400 520 C480 470 590 400 650 350 Z" fill="#D72638" opacity=".22"/>
+        <circle cx="642" cy="337" r="60" fill="#D72638" opacity=".35" class="pulse"/>
+        <g font-size="22" fill="#F3EFE7">
+          <circle cx="198" cy="381" r="7"/><text x="140" y="420">Paris</text>
+          <circle cx="158" cy="333" r="7"/><text x="80" y="320">Londres</text>
+          <circle cx="374" cy="315" r="7"/><text x="345" y="300">Berlin</text>
+          <circle cx="496" cy="320" r="7"/><text x="470" y="355">Varsovie</text>
+          <circle cx="449" cy="192" r="7"/><text x="380" y="135">Suède : alerte</text><text x="380" y="160">le 28 avril</text>
+          <circle cx="422" cy="392" r="7"/><text x="400" y="425">Vienne</text>
+          <circle cx="360" cy="508" r="7"/><text x="330" y="545">Rome</text>
+          <circle cx="601" cy="290" r="7"/><text x="580" y="275">Minsk</text>
+          <circle cx="762" cy="265" r="7"/><text x="740" y="250">Moscou</text>
+          <circle cx="648" cy="352" r="7"/><text x="665" y="392">Kiev</text>
+        </g>
+        <circle cx="642" cy="337" r="12" fill="#D72638"/><text x="665" y="330" fill="#ff4b5c" font-size="26" font-weight="700">Tchernobyl</text>
+        <text x="20" y="625" fill="#8d8880" font-size="18">Positions réelles des villes ; panaches simplifiés (retombées très inégales selon la pluie)</text>
+      </svg>
+    </div>
+    <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-content:start">
+      <div class="card rv d3"><div class="big" style="font-size:66px">≈ 36 h</div><p style="font-size:25px">avant l'évacuation de Pripiat (27 avril)</p></div>
+      <div class="card rv d3"><div class="big" style="font-size:66px">30 km</div><p style="font-size:25px">zone d'exclusion</p></div>
+      <div class="card rv d4"><div class="big" style="font-size:66px">≈ 116 000</div><p style="font-size:25px">évacués en 1986</p></div>
+      <div class="card rv d4"><div class="big" style="font-size:66px">≈ 600 000</div><p style="font-size:25px">liquidateurs</p></div>
+      <div class="card rv d5" style="grid-column:span 2"><div class="big" style="font-size:66px">≈ 5 millions</div><p style="font-size:25px">d'habitants sur des territoires contaminés (Ukraine, Biélorussie, Russie)</p></div>
+      <div class="ph rv d6" data-img="zone" style="grid-column:span 2;height:200px"><div class="ph-msg">Photo : zone d'exclusion</div></div>
+    </div>
+  </div>
+  <div class="ref">Sources : ASNR – Impacts en Europe, Territoires contaminés ; OMS/AIEA, Forum Tchernobyl 2005 ; UNSCEAR</div>
+  <div class="num">10</div>
+  <aside class="notes-src">⏱ 5:35 → 6:15. Le nuage radioactif se disperse sur toute l'Europe. Les premières alertes viennent de Suède, le 28 avril. Environ 116 000 personnes sont évacuées en 1986, et 600 000 liquidateurs interviennent. Des millions d'habitants vivent sur des territoires contaminés, notamment en Ukraine, Biélorussie et Russie.</aside>
+</section>
+
+<!-- =============================== 11. FAUNE =============================== -->
+<section class="slide">
+  <div class="bar-top"></div>
+  <div class="kicker rv">Partie 2 · La faune</div>
+  <h2 class="rv d1">Entre <em>mutations</em> et <em>adaptation</em></h2>
+  <div class="row" style="gap:26px;height:430px">
+    <div class="ph rv d2" data-img="loup" style="flex:1"><div class="ph-msg">Photo : loup</div><div class="cap">Loups : grands mammifères revenus en nombre</div></div>
+    <div class="ph rv d3" data-img="przewalski" style="flex:1"><div class="ph-msg">Photo : chevaux de Przewalski</div><div class="cap">Chevaux de Przewalski, introduits en 1998</div></div>
+    <div class="ph rv d4" data-img="rainette" style="flex:1"><div class="ph-msg">Photo : rainette orientale</div><div class="cap">Rainette orientale : plus sombre dans la zone</div></div>
+  </div>
+  <div class="row" style="margin-top:28px;gap:26px">
+    <div class="card rv d4" style="flex:1"><span class="tag fait">Observé</span><p>Sans humains, les grands mammifères abondent. Dans les zones les plus contaminées : insectes et oiseaux moins nombreux, plus d'anomalies (résultats discutés).</p></div>
+    <div class="card rv d5" style="flex:1"><span class="tag fait">Observé</span><p>Rainettes plus <b>sombres</b> dans la zone : plus de <b>mélanine</b>, pigment qui pourrait protéger des rayonnements.</p></div>
+    <div class="card rv d6" style="flex:1;border-color:#FFD166"><span class="tag hyp">Hypothèse</span><p><b>Sélection naturelle :</b> les plus sombres auraient mieux survécu et transmis leurs gènes. Le hasard (<b>dérive génétique</b>) peut aussi jouer.</p></div>
+  </div>
+  <div class="ref">Sources : Deryabina et al., Current Biology, 2015 ; Burraco &amp; Orizaola, Evolutionary Applications, 2022 ; ASNR – Avenir de la zone d'exclusion</div>
+  <div class="num">11</div>
+  <aside class="notes-src">⏱ 6:15 → 6:50. Sans humains, la zone est devenue une réserve involontaire : loups, élans, sangliers et chevaux de Przewalski, introduits en 1998, y prospèrent. Mais dans les endroits les plus contaminés, certaines études observent moins d'insectes et d'oiseaux, et davantage d'anomalies ; ces résultats sont encore discutés. Chez la rainette orientale, les individus de la zone sont plus sombres : ils ont plus de mélanine, un pigment qui pourrait les protéger.Ils ne sont pas devenus noirs « pour » survivre : l'hypothèse est une sélection naturelle — les plus sombres auraient mieux survécu et se seraient davantage reproduits. Le hasard, la dérive génétique, peut aussi modifier les populations.</aside>
+</section>
+
+<!-- =============================== 12. FLORE =============================== -->
+<section class="slide" style="padding:0">
+  <div class="ph zoom" data-img="foret" style="position:absolute;left:0;top:0;bottom:0;width:820px;border-radius:0;border:0"><div class="ph-msg">Photo : forêt rousse</div><div class="cap" style="padding-left:40px">La forêt rousse : pins tués en quelques jours en 1986</div></div>
+  <div style="position:absolute;left:820px;right:0;top:0;bottom:0;padding:84px 100px 90px 80px">
+    <div class="kicker rv">Partie 2 · La flore</div>
+    <h2 class="rv d1" style="font-size:78px">Une résistance <em>différente</em></h2>
+    <div class="row" style="gap:24px">
+      <div class="card rv d2" style="flex:1;padding:22px">
+        <svg viewBox="0 0 440 300" width="440" height="300">
+          <g fill="#1f3a26" stroke="#7CFFB2" stroke-width="5">
+            <rect x="20" y="20" width="130" height="110"/><rect x="150" y="20" width="130" height="110"/><rect x="280" y="20" width="130" height="110"/>
+            <rect x="20" y="130" width="130" height="110"/><rect x="150" y="130" width="130" height="110" fill="#5a1d24" stroke="#7CFFB2"/><rect x="280" y="130" width="130" height="110"/>
+          </g>
+          <text x="215" y="192" fill="#fff" font-size="22" text-anchor="middle" font-weight="700">tumeur</text>
+          <text x="215" y="285" fill="#7CFFB2" font-size="22" text-anchor="middle">paroi pecto-cellulosique rigide</text>
+        </svg>
+        <p style="font-size:26px">Les cellules ne peuvent pas migrer : des tumeurs sont possibles, mais <b>pas de métastases</b>.</p>
+      </div>
+      <div class="card rv d3" style="flex:1;padding:22px">
+        <svg viewBox="0 0 440 300" width="440" height="300">
+          <line x1="50" y1="250" x2="430" y2="250" stroke="#5b6166" stroke-width="3"/><line x1="50" y1="20" x2="50" y2="250" stroke="#5b6166" stroke-width="3"/>
+          <path d="M50 40 C130 135 200 160 245 160 C330 160 360 205 430 215" stroke="#D72638" stroke-width="6" fill="none" class="draw"/>
+          <circle cx="245" cy="145" r="9" fill="#FFD166"/>
+          <text x="255" y="130" fill="#FFD166" font-size="22" font-weight="700">50 % en 2016</text>
+          <text x="58" y="275" fill="#B9B4AA" font-size="20">1986</text><text x="225" y="275" fill="#B9B4AA" font-size="20">2016</text><text x="385" y="275" fill="#B9B4AA" font-size="20">2046</text>
+          <text x="62" y="35" fill="#fff" font-size="22" font-weight="700">césium 137 restant</text>
+        </svg>
+        <p style="font-size:26px">Demi-vie <b class="red">≈ 30 ans</b> : il restera dans les sols pendant des décennies.</p>
+      </div>
+    </div>
+    <div class="card rv d4" style="margin-top:24px"><span class="tag fait">Observé</span><p>Croissance plus lente chez certains arbres ; feuilles mortes qui se décomposent plus lentement dans les zones très contaminées.</p></div>
+  </div>
+  <div class="ref" style="left:860px">Sources : ASNR – Contamination de l'environnement ; Mousseau et al., 2013 et 2014</div>
+  <div class="num">12</div>
+  <aside class="notes-src">⏱ 6:50 → 7:20. Juste après l'accident, environ 4 à 6 km² de pins sont morts et ont pris une couleur rousse : c'est la forêt rousse. Les plantes réagissent différemment des animaux : leurs cellules sont entourées d'une paroi pecto-cellulosique rigide et ne peuvent pas migrer. Une plante peut développer une tumeur, mais il n'y a pas de métastases. On observe tout de même une croissance plus lente chez certains arbres et une décompositionralentie des feuilles mortes. Et le césium 137, dont la demi-vie est d'environ 30 ans, restera dans les sols pendant des décennies : il n'en reste qu'environ la moitié depuis 2016.</aside>
+</section>
+
+<!-- =============================== 13. CONCLUSION =============================== -->
+<section class="slide">
+  <div class="bar-top"></div>
+  <div class="kicker rv">Conclusion</div>
+  <h2 class="rv d1" style="font-size:72px">Une nature qui s'adapte, <em>mais à quel prix ?</em></h2>
+  <div class="row rv d2" style="gap:18px;align-items:center">
+    <div class="card" style="flex:1;text-align:center;padding:22px"><div style="font-size:52px">💥</div><p style="font-size:26px"><b>Accident</b> : un RBMK instable, des erreurs</p></div>
+    <div class="red" style="font-size:52px">→</div>
+    <div class="card" style="flex:1;text-align:center;padding:22px"><div style="font-size:52px">🧬</div><p style="font-size:26px"><b>ADN</b> : cassures, mutations</p></div>
+    <div class="red" style="font-size:52px">→</div>
+    <div class="card" style="flex:1;text-align:center;padding:22px"><div style="font-size:52px">🏥</div><p style="font-size:26px"><b>Santé</b> : irradiation aiguë, thyroïde</p></div>
+    <div class="red" style="font-size:52px">→</div>
+    <div class="card" style="flex:1;text-align:center;padding:22px"><div style="font-size:52px">🌲</div><p style="font-size:26px"><b>Écosystème</b> : retour et adaptations</p></div>
+  </div>
+  <div class="row" style="margin-top:26px;gap:26px">
+    <div class="ph rv d3" data-img="fukushima" style="flex:1;height:250px"><div class="ph-msg">Photo : Fukushima</div><div class="cap">Fukushima, 2011 : rejets ≈ 10 fois plus faibles</div></div>
+    <div class="ph rv d4" data-img="arche" style="flex:1;height:250px"><div class="ph-msg">Photo : arche de confinement</div><div class="cap">L'arche (2016), percée par un drone en février 2025</div></div>
+  </div>
+  <p class="rv d5" style="font-family:var(--titre);font-size:64px;font-weight:700;text-align:center;margin-top:34px;line-height:1.15">« Peut-on parler d'une nature en bonne santé<br>quand elle s'adapte… <span class="red">en souffrant</span> ? »</p>
+  <div class="ref">Sources : ASNR – Fukushima ; AIEA – communiqués 2025-2026 sur l'arche de confinement</div>
+  <div class="num">13</div>
+  <aside class="notes-src">⏱ 7:20 → 8:00. Résumer : un réacteur instable et des erreurs humaines → des rayonnements qui cassent l'ADN → des morts par irradiation aiguë, des milliers de cancers de la thyroïde, mais pas de hausse des mutations transmises aux enfants → et une nature qui revient, parfois en s'adaptant. Ouverture : à Fukushima en 2011, les rejets ont été environ dix fois plus faibles, et ces études aident à rassurer les populations. À Tchernobyl, le danger n'a pas disparu : en février 2025, un drone a percé l'arche de confinement ; l'AIEA a estimé qu'elle avait perdu sa fonction de confinement, et des réparations ont été annoncées (vérifier l'état actuel avant de présenter). Finir en lisant la question.</aside>
+</section>
+
+<!-- =============================== 14. SOURCES =============================== -->
+<section class="slide">
+  <div class="bar-top"></div>
+  <div class="kicker rv">Bibliographie</div>
+  <h2 class="rv d1">Sources <em>scientifiques</em></h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px 50px;font-size:27px" class="rv d2">
+    <div class="card"><h3 class="red">Organismes</h3>
+      <p>• <a href="https://recherche-expertise.asnr.fr/savoir-comprendre/crise/tchernobyl-35-ans-apres-notre-dossier-special">ASNR – Dossier Tchernobyl</a></p>
+      <p>• <a href="https://recherche-expertise.asnr.fr/savoir-comprendre/crise/consequences-sur-sante-populations-laccident-tchernobyl">ASNR – Conséquences sur la santé</a></p>
+      <p>• <a href="https://recherche-expertise.asnr.fr/savoir-comprendre/crise/lavenir-zone-dexclusion-tchernobyl-contamination-lenvironnement">ASNR – Zone d'exclusion</a></p>
+      <p>• OMS – Effets de l'accident de Tchornobyl sur la santé</p>
+      <p>• UNSCEAR, rapport 2008 · AIEA, INSAG-7</p>
+    </div>
+    <div class="card"><h3 class="red">Études</h3>
+      <p>• Yeager et al., <i>Science</i>, 2021 – Lack of transgenerational effects…</p>
+      <p>• Morton et al., <i>Science</i>, 2021 – Radiation-related genomic profile…</p>
+      <p>• NIH – Les effets génétiques de Tchernobyl</p>
+      <p>• Burraco &amp; Orizaola, 2022 · Deryabina et al., 2015</p>
+    </div>
+    <div class="card"><h3 class="red">Médias</h3>
+      <p>• National Geographic – Les enfants des survivants…</p>
+      <p>• <a href="https://fr.wikipedia.org/wiki/Catastrophe_nucl%C3%A9aire_de_Tchernobyl">Wikipédia – Catastrophe de Tchernobyl</a></p>
+      <p>• Photos : Wikimedia Commons (auteurs en bas de chaque photo)</p>
+    </div>
+    <div class="card"><h3 class="red">Vidéos &amp; animation</h3>
+      <p>• <a href="https://www.youtube.com/watch?v=QWpoF_44TxE">YouTube – vidéo 1</a> · <a href="https://www.youtube.com/watch?v=jksq9yFa6YA">vidéo 2</a></p>
+      <p>• « Tchernobyl : une nature sous radioactivité »</p>
+      <p>• <a href="https://dalton-nrs.manchester.ac.uk/">Animation réacteur – Univ. de Manchester</a></p>
+    </div>
+  </div>
+  <div class="num">14</div>
+  <aside class="notes-src">⏱ 8:00. « Merci de votre attention. Avez-vous des questions ? »</aside>
+</section>
+
+</div><!-- /stage -->
+
+<script type="text/javascript">
+/* ======================= PHOTOS======================= */
+var PHOTOS = {
+  pripiat:   {file:"images/01_pripiat.jpg",      wiki:["Pripyat","Chernobyl_Exclusion_Zone"], label:"Couverture – Pripiat"},
+  centrale:  {file:"images/02_centrale.jpg",     wiki:["Chernobyl_Nuclear_Power_Plant"], label:"Diapo 2 – Centrale"},
+  reacteur4: {file:"images/04_reacteur.jpg",     wiki:["Chernobyl_disaster"], label:"Diapo 4 – Réacteur n° 4"},
+  moelle:    {file:"images/07_moelle.png",       wiki:["Bone_marrow"], label:"Diapo 7 – Moelle osseuse"},
+  zone:      {file:"images/10_zone.jpg",         wiki:["Chernobyl_liquidators","Chernobyl_Exclusion_Zone"], label:"Diapo 10 – Zone / liquidateurs"},
+  loup:      {file:"images/11_loup.jpg",         wiki:["Eurasian_wolf","Wolf"], label:"Diapo 11 – Loup"},
+  przewalski:{file:"images/11_przewalski.jpg",   wiki:["Przewalski's_horse"], label:"Diapo 11 – Przewalski"},
+  rainette:  {file:"images/11_rainette.png",     wiki:["Hyla_orientalis","Hyla_arborea"], label:"Diapo 11 – Rainette"},
+  foret:     {file:"images/12_foret_rousse.jpg", wiki:["Red_Forest"], label:"Diapo 12 – Forêt rousse"},
+  arche:     {file:"images/13_arche.jpg",        wiki:["New_Safe_Confinement"], label:"Diapo 13 – Arche"},
+  fukushima: {file:"images/13_Fukushima.avif",   wiki:["Fukushima_Daiichi_Nuclear_Power_Plant","Fukushima_nuclear_accident"], label:"Diapo 13 – Fukushima"}
+};
+var STATUS = {};
+
+function loadImg(src, cors){
+  return new Promise(function(ok, ko){
+    var im = new Image();
+    if (cors) im.crossOrigin = "anonymous";
+    im.onload = function(){ ok(src); };
+    im.onerror = ko;
+    im.src = src;
+  });
+}
+function applyImg(id, src, credit, link){
+  document.querySelectorAll('.ph[data-img="'+id+'"]').forEach(function(el){
+    el.style.backgroundImage = 'url("'+src+'")';
+    el.classList.add("loaded");
+    var c = el.querySelector(".credit");
+    if (c) c.remove();
+    if (credit){
+      c = document.createElement(link ? "a" : "span");
+      c.className = "credit"; c.textContent = credit;
+      if (link){ c.href = link; c.target = "_blank"; }
+      el.appendChild(c);
+    }
+  });
+}
+function clearImg(id){
+  document.querySelectorAll('.ph[data-img="'+id+'"]').forEach(function(el){
+    el.style.backgroundImage = ""; el.classList.remove("loaded");
+    var c = el.querySelector(".credit"); if (c) c.remove();
+  });
+}
+async function wikiPhoto(title){
+  var r = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(title));
+  if (!r.ok) throw new Error("wiki");
+  var j = await r.json();
+  var o = j.originalimage, t = j.thumbnail;
+  if (!o && !t) throw new Error("noimg");
+  var src = o ? o.source : t.source;
+  if (t && o && o.width > 1280 && /\/\d+px-/.test(t.source)) src = t.source.replace(/\/\d+px-/, "/1280px-");
+  var file = decodeURIComponent((o ? o.source : t.source).split("/").pop());
+  var link = "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(file);
+  return {src: src, link: link};
+}
+async function loadPhoto(id){
+  var p = PHOTOS[id];
+  try{
+    var saved = localStorage.getItem("tch_img_"+id);
+    if (saved){ applyImg(id, saved, "Photo personnelle"); STATUS[id] = ["ok","photo glissée-déposée"]; return; }
+  }catch(e){}
+  try{ await loadImg(p.file, false); applyImg(id, p.file, ""); STATUS[id] = ["ok","dossier images/"]; return; }catch(e){}
+  for (var i = 0; i < p.wiki.length; i++){
+    try{
+      var w = await wikiPhoto(p.wiki[i]);
+      await loadImg(w.src, true);
+      applyImg(id, w.src, "Photo : Wikimedia Commons (licence libre)", w.link);
+      STATUS[id] = ["web","Wikimedia Commons – " + p.wiki[i]]; return;
+    }catch(e){}
+  }
+  STATUS[id] = ["ko","introuvable (hors ligne ?) → ajoute " + p.file];
+}
+function setupDrop(){
+  document.querySelectorAll(".ph[data-img]").forEach(function(el){
+    var id = el.getAttribute("data-img");
+    el.addEventListener("dragover", function(e){ e.preventDefault(); el.classList.add("drag"); });
+    el.addEventListener("dragleave", function(){ el.classList.remove("drag"); });
+    el.addEventListener("drop", function(e){
+      e.preventDefault(); el.classList.remove("drag");
+      var f = e.dataTransfer.files[0]; if (!f || !/^image\//.test(f.type)) return;
+      var fr = new FileReader();
+      fr.onload = function(){
+        var im = new Image();
+        im.onload = function(){
+          var k = Math.min(1, 1600 / im.width), c = document.createElement("canvas");
+          c.width = im.width * k; c.height = im.height * k;
+          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+          var d = c.toDataURL("image/jpeg", .85);
+          try{ localStorage.setItem("tch_img_"+id, d); }catch(err){ App.toast("Image trop lourde pour être mémorisée"); }
+          applyImg(id, d, "Photo personnelle"); STATUS[id] = ["ok","photo glissée-déposée"];
+        };
+        im.src = fr.result;
+      };
+      fr.readAsDataURL(f);
+    });
+    el.addEventListener("dblclick", function(){
+      try{ localStorage.removeItem("tch_img_"+id); }catch(e){}
+      clearImg(id); loadPhoto(id);
+    });
+  });
+}
+
+/* ======================= DIAPORAMA ======================= */
+var App = (function(){
+  var slides = [], cur = 0, t0 = null, timer = null;
+  var stage = document.getElementById("stage");
+
+  function fit(){
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = "translate(-50%,-50%) scale(" + s + ")";
+  }
+  function counters(sl){
+    sl.querySelectorAll(".count").forEach(function(el){
+      var to = +el.getAttribute("data-to"), t = performance.now();
+      (function step(n){
+        var k = Math.min(1, (n - t) / 1400);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);
+      })(t);
+    });
+  }
+  function show(i){
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    slides[cur].classList.remove("active");
+    cur = i;
+    var sl = slides[cur];
+    void sl.offsetWidth;
+    sl.classList.add("active");
+    counters(sl);
+    document.getElementById("progress").style.width = ((cur + 1) / slides.length * 100) + "%";
+    var n = sl.querySelector(".notes-src");
+    document.getElementById("notes").innerHTML = "<b>Diapo " + (cur + 1) + "/" + slides.length + "</b> — " + (n ? n.innerHTML : "");
+    if (cur > 0 && !t0){ t0 = Date.now(); timer = setInterval(tick, 1000); }
+    try{ history.replaceState(null, "", "#" + (cur + 1)); }catch(e){}
+  }
+  function tick(){
+    var s = Math.floor((Date.now() - t0) / 1000), c = document.getElementById("chrono");
+    c.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+    c.classList.toggle("over", s >= 480);
+  }
+  function toast(m){
+    var t = document.getElementById("toast"); t.textContent = m; t.style.display = "block";
+    clearTimeout(t._h); t._h = setTimeout(function(){ t.style.display = "none"; }, 3500);
+  }
+  function toggleNotes(){ document.getElementById("notes").classList.toggle("show"); }
+  function fullscreen(){
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function(){});
+    else document.exitFullscreen();
+  }
+  function toggleModal(){
+    var m = document.getElementById("modal");
+    if (m.classList.contains("show")){ m.classList.remove("show"); return; }
+    var rows = Object.keys(PHOTOS).map(function(id){
+      var s = STATUS[id] || ["web","chargement…"];
+      return "<tr><td>" + PHOTOS[id].label + "</td><td><code>" + PHOTOS[id].file + "</code></td><td class='" + s[0] + "'>" + s[1] + "</td></tr>";
+    }).join("");
+    document.getElementById("modalBox").innerHTML =
+      "<h3>Structure du dossier</h3>" +
+      "<pre>Tchernobyl_expose/\n├── tchernobyl.html          ← ce fichier\n└── images/                  ← facultatif, prioritaire sur Internet\n" +
+      Object.keys(PHOTOS).map(function(id, k, a){ return "    " + (k === a.length - 1 ? "└── " : "├── ") + PHOTOS[id].file.replace("images/", ""); }).join("\n") + "</pre>" +
+      "<h3>État des photos</h3><table><tr><th>Emplacement</th><th>Nom de fichier attendu</th><th>Source utilisée</th></tr>" + rows + "</table>" +
+      "<p style='margin-top:14px'>Ordre : photo glissée-déposée → dossier <code>images/</code> → vraie photo Wikimedia Commons (Internet). " +
+      "Pour changer une photo : glisse une image sur l'emplacement. Double-clic : revenir à la photo par défaut.</p>" +
+      "<p style='margin-top:8px'><b>Raccourcis :</b> ← → / clic : naviguer · N : notes · F : plein écran · P : PDF · X : PowerPoint · S : cette fenêtre</p>" +
+      "<p style='margin-top:14px;text-align:right'><button onclick='App.toggleModal()' style='padding:8px 16px;border-radius:8px;border:0;background:#D72638;color:#fff;font-weight:700;cursor:pointer'>Fermer</button></p>";
+    m.classList.add("show");
+  }
+  function pdf(){ toast("Choisis « Enregistrer en PDF », marges : Aucune, coche « Graphiques d'arrière-plan »"); setTimeout(function(){ window.print(); }, 600); }
+
+  function loadScript(src){
+    return new Promise(function(ok, ko){ var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+  }
+  async function pptx(){
+    try{
+      toast("Préparation du PowerPoint…");
+      if (!window.html2canvas) await loadScript("https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js");
+      if (!window.PptxGenJS) await loadScript("https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js");
+    }catch(e){ toast("Export impossible : vérifie ta connexion Internet."); return; }
+    var keep = cur, html = document.documentElement;
+    html.classList.add("export");
+    stage.style.transform = "none"; stage.style.left = "0"; stage.style.top = "0";
+    var p = new PptxGenJS(); p.layout = "LAYOUT_WIDE"; p.title = "Tchernobyl";
+    try{
+      for (var i = 0; i < slides.length; i++){
+        slides.forEach(function(s){ s.classList.remove("active"); });
+        slides[i].classList.add("active");
+        toast("Diapositive " + (i + 1) + " / " + slides.length + "…");
+        await new Promise(function(r){ setTimeout(r, 250); });
+        var cv = await html2canvas(slides[i], {width:1920, height:1080, scale:1, useCORS:true, backgroundColor:"#101214", logging:false});
+        var sl = p.addSlide();
+        sl.addImage({data: cv.toDataURL("image/jpeg", .92), x:0, y:0, w:13.333, h:7.5});
+        var n = slides[i].querySelector(".notes-src");
+        if (n) sl.addNotes(n.textContent.trim());
+      }
+      await p.writeFile({fileName: "Tchernobyl_expose.pptx"});
+      toast("PowerPoint téléchargé ✔");
+    }catch(e){
+      toast("Erreur d'export : une photo locale bloque peut-être la capture (glisse-la plutôt sur l'emplacement).");
+      console.error(e);
+    }finally{
+      html.classList.remove("export");
+      stage.style.left = ""; stage.style.top = "";
+      slides.forEach(function(s){ s.classList.remove("active"); });
+      cur = keep; slides[cur].classList.add("active"); fit();
+    }
+  }
+
+  function init(){
+    slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+    document.documentElement.classList.add("deck");
+    var h = parseInt(location.hash.slice(1), 10);
+    cur = 0; slides[0].classList.add("active");
+    show(h > 0 ? h - 1 : 0);
+    fit();
+    window.addEventListener("resize", fit);
+    document.addEventListener("keydown", function(e){
+      if (document.getElementById("modal").classList.contains("show") && e.key !== "s" && e.key !== "S" && e.key !== "Escape") return;
+      var k = e.key;
+      if (k === "ArrowRight" || k === "PageDown" || k === " "){ e.preventDefault(); show(cur + 1); }
+      else if (k === "ArrowLeft" || k === "PageUp"){ e.preventDefault(); show(cur - 1); }
+      else if (k === "Home") show(0);
+      else if (k === "End") show(slides.length - 1);
+      else if (k === "n" || k === "N") toggleNotes();
+      else if (k === "f" || k === "F") fullscreen();
+      else if (k === "p" || k === "P") pdf();
+      else if (k === "x" || k === "X") pptx();
+      else if (k === "s" || k === "S" || (k === "Escape" && document.getElementById("modal").classList.contains("show"))) toggleModal();
+    });
+    stage.addEventListener("click", function(e){
+      if (e.target.closest("a")) return;
+      if (e.clientX < window.innerWidth * 0.25) show(cur - 1); else show(cur + 1);
+    });
+    document.addEventListener("mousemove", function(){
+      var u = document.getElementById("ui"); u.classList.add("show");
+      clearTimeout(u._h); u._h = setTimeout(function(){ u.classList.remove("show"); }, 2500);
+    });
+  }
+  return {init:init, show:show, toggleNotes:toggleNotes, fullscreen:fullscreen, toggleModal:toggleModal, pdf:pdf, pptx:pptx, toast:toast};
+})();
+
+/* Démarrage sécurisé : en cas d'erreur, retour au mode document (pas d'écran noir) */
+try{ App.init(); }
+catch(e){ document.documentElement.classList.remove("deck"); console.error(e); }
+try{ setupDrop(); Object.keys(PHOTOS).forEach(loadPhoto); }catch(e){ console.error(e); }
+</script>
+</body>
+</html>
